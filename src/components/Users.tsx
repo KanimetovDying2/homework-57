@@ -8,7 +8,7 @@ const Users = ({ users }: Props) => {
   return (
     <div className="row">
       {users.length === 0 ? (
-        <p>Create your first User to see it</p>
+        <p>Create your first Users to see them.</p>
       ) : (
         users.map((eachUser) => (
           <div key={eachUser.id} className="col-md-4 mb-4">

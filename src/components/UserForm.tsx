@@ -45,6 +45,7 @@ const UserForm = ({ onSubmit }: Props) => {
           value={form.name}
           onChange={handleChange}
           placeholder="Name..."
+          required
         />
         <input
           type="email"
@@ -52,6 +53,7 @@ const UserForm = ({ onSubmit }: Props) => {
           value={form.email}
           onChange={handleChange}
           placeholder="Email..."
+          required
         />
         <select name="role" value={form.role} onChange={handleChange}>
           <option value="user">User</option>

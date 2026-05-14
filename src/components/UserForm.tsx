@@ -40,10 +40,10 @@ const UserForm = ({ onSubmit }: Props) => {
     <>
       <form
         onSubmit={handleSubmit}
-        className="d-flex align-items-center mb-5 p-3 border rounded shadow-sm"
+        className="align-items-center mb-5 p-3 border rounded shadow-sm"
       >
         <input
-          className="form-control"
+          className="form-control mb-3"
           type="text"
           name="name"
           value={form.name}
@@ -52,7 +52,7 @@ const UserForm = ({ onSubmit }: Props) => {
           required
         />
         <input
-          className="form-control"
+          className="form-control mb-3"
           type="email"
           name="email"
           value={form.email}
@@ -64,14 +64,14 @@ const UserForm = ({ onSubmit }: Props) => {
           name="role"
           value={form.role}
           onChange={handleChange}
-          className="form-select"
+          className="form-select mb-3"
         >
           <option value="user">User</option>
           <option value="editor">Editor</option>
           <option value="admin">Admin</option>
         </select>
-        <div className="form-check mb-0 text-nowrap">
-          <label className="me-3">
+        <div>
+          <label className="me-3 mb-3">
             Is active?
             <input
               className="ms-2"

@@ -12,10 +12,20 @@ function App() {
     setUsers((users) => [...users, newUser]);
   };
 
+  const deleteUser = (id: string) => {
+    setUsers((users) => users.filter((eachUser) => eachUser.id !== id));
+  };
+
   return (
     <div className="container mt-5">
-      <UserForm onSubmit={addUser} />
-      <Users users={users}></Users>
+      <div className="row">
+        <div className="col-md-4">
+          <UserForm onSubmit={addUser} />
+        </div>
+        <div className="col-md-8">
+          <Users users={users} onDelete={deleteUser}></Users>
+        </div>
+      </div>
     </div>
   );
 }

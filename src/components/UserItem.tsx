@@ -1,9 +1,10 @@
 import type { User } from "../types";
 interface Props {
   user: User;
+  onDelete: (id: string) => void;
 }
 
-const UserItem = ({ user }: Props) => {
+const UserItem = ({ user, onDelete }: Props) => {
   return (
     <div className="card">
       <div className="card-body">
@@ -15,6 +16,12 @@ const UserItem = ({ user }: Props) => {
         <span className={`badge ${user.isActive ? "bg-success" : "bg-danger"}`}>
           {user.isActive ? "Active" : "Not Active"}
         </span>
+        <button
+          className="btn btn-outline-danger btn-sm mt-auto ms-2"
+          onClick={() => onDelete(user.id)}
+        >
+          Delete
+        </button>
       </div>
     </div>
   );

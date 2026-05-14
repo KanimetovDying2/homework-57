@@ -2,9 +2,10 @@ import type { User } from "../types";
 import UserItem from "./UserItem";
 interface Props {
   users: User[];
+  onDelete: (id: string) => void;
 }
 
-const Users = ({ users }: Props) => {
+const Users = ({ users, onDelete }: Props) => {
   return (
     <div className="row">
       {users.length === 0 ? (
@@ -12,7 +13,7 @@ const Users = ({ users }: Props) => {
       ) : (
         users.map((eachUser) => (
           <div key={eachUser.id} className="col-md-4 mb-4">
-            <UserItem user={eachUser} />
+            <UserItem user={eachUser} onDelete={onDelete} />
           </div>
         ))
       )}
